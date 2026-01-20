@@ -1,0 +1,85 @@
+@import 'tailwindcss';
+
+@import './theme.css';
+@import './cedar-base.css';
+@import './cedar-theme.css';
+
+@plugin '@tailwindcss/forms';
+@plugin '@tailwindcss/aspect-ratio';
+@plugin 'tailwind-scrollbar-hide';
+
+@config '../../tailwind.config.ts';
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+    [v-cloak] {
+        display: none;
+    }
+
+    html {
+        font-family: 'DM Sans', sans-serif;
+    }
+
+    h1,
+    h2 {
+        font-family: 'Rubik', sans-serif;
+        font-weight: 200;
+    }
+}
+
+@layer base {
+    @theme {
+        /* Colors */
+        --color-primary-800: #f4f4f5;
+        --color-primary-900: #fafafa;
+        --color-primary-950: #fcf9f8;
+
+        --color-primary-dark-600: #2a2a2d;
+        --color-primary-dark-700: #26262a;
+        --color-primary-dark-800: #27272a;
+        --color-primary-dark-900: #18181b;
+        --color-primary-dark-950: #101014;
+
+        --color-accent-500: #f59e0b;
+        --color-accent-600: #ea580c;
+
+        /* Fonts */
+        --font-quicksand: 'Quicksand', sans-serif;
+        --font-figtree: 'Figtree', sans-serif;
+        --font-rubik: 'Rubik', sans-serif;
+        --font-dm-sans: 'DM Sans', sans-serif;
+        --font-klee-one: 'Klee One', 'DM Sans', sans-serif;
+        --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+
+        /* Aspect ratios */
+        --aspect-video: 16 / 9;
+        --aspect-square: 1 / 1;
+        --aspect-portrait: 9 / 16;
+        --aspect-1-2: 1 / 2;
+        --aspect-2-3: 2 / 3;
+        --aspect-3-4: 3 / 4;
+
+        /* Breakpoints */
+        --breakpoint-xs: 20rem;
+        --breakpoint-xms: 22.5rem;
+        --breakpoint-xsm: 25rem;
+        --breakpoint-3xl: 125rem;
+    }
+
+    /* ?
+    .dark {
+        --color-primary-800: #27272a;
+        --color-primary-900: #18181b;
+        --color-primary-950: #101014;
+
+        --color-accent-500: #a855f7;
+        --color-accent-600: #9333ea;
+    } */
+}

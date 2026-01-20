@@ -1,0 +1,79 @@
+<script setup lang="ts">
+// Unimplemented?
+import type { CategoryResource } from '@/types/resources';
+
+import { computed, ref } from 'vue';
+import { ButtonText } from '@/components/cedar-ui/button';
+import { sortObject } from '@/service/sort/baseSort';
+import { TableBase } from '@/components/cedar-ui/table';
+import { toast } from '@aminnausin/cedar-ui';
+
+import LibraryCard from '@/components/cards/data/LibraryCard.vue';
+
+import ProiconsArrowSync from '~icons/proicons/arrow-sync';
+import ProiconsAdd from '~icons/proicons/add';
+
+const categories = ref<CategoryResource[]>([]);
+const searchQuery = ref('');
+const sortingOptions = ref([
+    {
+        title: 'Title',
+        value: 'name',
+        disabled: false,
+    },
+    {
+        title: 'Date',
+        value: 'created_at',
+        disabled: false,
+    },
+]);
+
+const filteredCategories = computed(() => {
+    const tempList = searchQuery.value
+        ? categories.value.filter((category: CategoryResource) => {
+              try {
+                  const strRepresentation = [category.name, category.folders_count, category.folders[0]?.name ?? '', category.created_at].join(' ').toLowerCase();
+                  return strRepresentation.includes(searchQuery.value.toLowerCase());
+              } catch (error) {
+                  console.log(error);
+                  return false;
+              }
+          })
+        : categories.value;
+    return tempList;
+});
+
+const handleSort = async (column: keyof CategoryResource = 'created_at', dir: -1 | 1 = 1) => {
+    const tempList = [...categories.value].sort(sortObject<CategoryResource>(column, dir, ['created_at']));
+    categories.value = tempList;
+    return tempList;
+};
+</script>
+
+<template>
+    <div class="flex flex-wrap items-center justify-between gap-2">
+        <p class="uppercase">Running: {{ categories?.length }}</p>
+        <div class="flex flex-wrap items-center gap-2 *:h-8">
+            <ButtonText title="Start New Task" @click="toast.add('Success', { type: 'success', description: 'Submitted Scan Request!', life: 3000 })" disabled>
+                New Task
+                <template #icon><ProiconsAdd /></template>
+            </ButtonText>
+            <ButtonText @click="toast.add('Success', { type: 'success', description: 'Submitted File Indexing Request!', life: 3000 })" disabled>
+                Run File Scan
+                <template #icon><ProiconsArrowSync /></template>
+            </ButtonText>
+        </div>
+        <span class="hidden lg:col-span-3"></span>
+    </div>
+    <TableBase
+        :use-grid="'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-5 gap-3'"
+        :use-pagination="true"
+        :data="[...filteredCategories]"
+        :row="LibraryCard"
+        :click-action="() => {}"
+        :loading="false"
+        :sort-action="handleSort"
+        :sorting-options="sortingOptions"
+        v-model="searchQuery"
+    />
+</template>
